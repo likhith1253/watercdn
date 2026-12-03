@@ -1,6 +1,6 @@
 # Implementation status
 
-Last updated 2026-11-07. "Verified" means executed end to end with the outputs named; numbers come from those files.
+Last updated 2026-12-03. "Verified" means executed end to end with the outputs named; numbers come from those files.
 
 ## Components
 
@@ -22,7 +22,7 @@ Last updated 2026-11-07. "Verified" means executed end to end with the outputs n
 | GA optimiser-robustness check | complete | `results/e1/ga_check/` (D-016) |
 | L-Town extension (70 calibration targets) | complete | `results/e4x/` (D-020) |
 | Extensions: shift-aware gate, pooled calibration, trajectory monitoring | complete | `results/v2/V2_RESULTS.md`, `results/e*/v2/`; 4 tests (D-018–D-020) |
-| Manuscript (Phase 9) | full draft | `paper/manuscript.md` (authors, AI statement and venue template to be added) |
+| Manuscript (Phase 9) | full draft, compiles to PDF | `paper/arxiv/` (LaTeX, figures, 54 references); authors, affiliation and acknowledgements are for the owner to fill in |
 | Official BCKT MATLAB run | not done | MATLAB batch error in this environment (D-017) |
 | Zenodo DOI, second-machine reproduction | owner steps | `docs/release.md` |
 
@@ -74,7 +74,8 @@ Last updated 2026-11-07. "Verified" means executed end to end with the outputs n
 * The guarantee is relative to the finite-repeat harm label (R = 8–10) and to exchangeability; under layout shift
   (E3, 3 closed pipes) it fails (realised harm 23% > α = 0.20).
 * 12% of E1 targets and 57% of E3 targets have no feasible operation; their utilities are driven by penalty terms.
-* Single optimiser (DE); the optional GA robustness check, OKAEM and M-GRU were not run (order test negative).
+* DE is the main optimiser. A GA was run on 120 pairs as a robustness check and gave a very different harm rate
+  (D-016); OKAEM and a sequence model (M-GRU) were not run because the order test was negative.
 * Baselines are re-implementations; the official BCKT MATLAB code was not run.
 * Simulations are cheap (ms), so savings are reported in evaluations, not wall-clock of expensive simulators.
 * Raw job files of an early commit range were committed by mistake (wrong ignore pattern) and later untracked;
