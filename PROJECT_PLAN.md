@@ -1,46 +1,54 @@
 # Project plan
 
-Source of truth: *TLE-WDN — Risk-controlled transfer decisions, Project build guide v1.0* (7 Nov 2026), phases 0–9.
-The project is one research track (not separate papers); the three base papers (SEETO, BCKT, PMTO) define the
-rival answers and become baselines B2/B3/B4. Reading notes: `docs/reading/`.
+The plan follows the project build guide (*TLE-WDN: risk-controlled transfer decisions, build guide v1.0*, 7 Nov 2026),
+phases 0 to 9. The project is one research track and not several papers. The three base papers (SEETO, BCKT, PMTO)
+give the competing answers to "how should a past run be reused", and they became baselines B2, B3 and B4. Reading notes
+are in `docs/reading/`.
 
-## Research questions → evidence
+## Research questions and where the evidence comes from
 
-| RQ | Question | Evidence produced by |
+| RQ | Question | Evidence |
 |---|---|---|
-| RQ1 | Can the signed utility of a named warm start be predicted; do trajectory/hydraulic tiers beat scenario parameters and similarity? | `scripts/phase4_models.py` → T3, F3 |
-| RQ2 | Does the calibrated gate keep harm ≤ α on new scenarios; how far under layout shift? | `phase5_gate.py` (F4, F5), `phase7_shift.py` (E2, E3, E4) |
-| RQ3 | At equal budget, does predict-then-decide beat SEETO-, BCKT-, PMTO-style transfer, counting library cost? | `phase6_baselines.py` (T2, F7), `phase8_report.py` (F9) |
-| RQ4 | How does benefit change with leak location, size, demand, layout? | pilot map F2, pair table, E3 shift levels |
+| RQ1 | Can the signed utility of a named warm start be predicted, and do trajectory and hydraulic features beat scenario parameters and similarity? | `scripts/phase4_models.py` (table T3, figure F3) |
+| RQ2 | Does the calibrated gate keep harm below α on new scenarios, and how far does that survive a layout change? | `phase5_gate.py` (F4, F5), `phase7_shift.py` (E2, E3, E4) |
+| RQ3 | At equal budget, does predict-then-decide beat SEETO-, BCKT- and PMTO-style transfer once the cost of the library is counted? | `phase6_baselines.py` (T2, F7), `phase8_report.py` (F9) |
+| RQ4 | How does the benefit change with leak location, size, demand and layout? | pilot map F2, the pair table, the E3 shift levels |
 
-## Contributions → status (see IMPLEMENTATION_STATUS.md for verified outcomes)
+## Contributions
 
-C1 paired matched-budget utility dataset · C2 risk-controlled gate with harm bound · C3 hydraulic signatures as
-predictors · C4 zero-shot vs probe · C5 open benchmark + break-even.
+C1 a paired, matched-budget utility dataset · C2 a risk-controlled gate with a harm bound · C3 hydraulic signatures as
+predictors · C4 zero-shot prediction versus a probe · C5 an open benchmark with a break-even analysis. What the data
+support for each is written up in [IMPLEMENTATION_STATUS.md](IMPLEMENTATION_STATUS.md).
 
-## Phase checklist
+## Phases
 
 | Phase | Deliverable | Status |
 |---|---|---|
-| P0 | repo layout, pinned env (`requirements-lock.txt`, `pyproject.toml`), reading notes, pre-registration | done |
-| P1 | simulator, objective, weights rule, DE, tuning, budget rule, tests | done |
-| P2 | transfer action, library record, paired runner, sanity tests T1–T6, pilot map, k/ρ grid | done (harmful-pair part of the gate: see D-008) |
-| P3 | scenarios, splits, pairs, resumable engine, labels, features, data dictionary, quality report | done (harm-class gate failed on E1, D-011) |
+| P0 | repository layout, pinned environment, reading notes, pre-registration | done |
+| P1 | simulator, objective, weight rule, DE, tuning, budget rule, tests | done |
+| P2 | transfer action, library, paired runner, sanity tests T1–T6, pilot map, k/ρ grid | done (no clearly harmful pilot pair, D-008) |
+| P3 | scenarios, splits, pairs, resumable engine, labels, features, data dictionary, quality report | done (harmful class too rare on E1, D-011) |
 | P4 | predictors, tier ablation, order test, leakage audit, importance | done (D-012) |
 | P5 | gate, re-splits, trade-off, operator check, probe mode, final test evaluation | done |
-| P6 | baselines B0–B7 + oracle, adaptation table | done |
-| P7 | E2 goal, E3 layout, E4 L-Town (zero-shot, recalibrated, retrained), sensitivity | done (E4 lean, D-013; E4z test split extended to 35 targets) |
-| P8 | statistics, figures, amortisation, release package, cross-check | done except external deposit (Zenodo DOI) and second-machine test |
-| P9 | manuscript | out of scope of the autonomous build (results and figures are prepared for it) |
+| P6 | baselines B0–B7 and the oracle, adaptation table | done |
+| P7 | E2 goal change, E3 layout change, E4 L-Town (zero-shot, recalibrated, retrained), sensitivity | done (E4 lean design, D-013; E4z extends the L-Town test split to 35 targets) |
+| P8 | statistics, figures, amortisation, cross-check | done; second-machine run and dataset DOI are still open |
+| P9 | manuscript | arXiv draft in `paper/arxiv/`; authors, affiliation and acknowledgements are for the owner to fill in |
+| Extensions | GA check, shift-aware gate, pooled learning, trajectory monitoring, larger L-Town sets | done (see `docs/v2_plan.md`, D-016 to D-021) |
 
-## Compute plan (16-thread laptop, ~1.5–4 ms per Net3 evaluation idle, 2–4× slower under full load)
+## Compute
 
-E1 full configuration: 180 targets × R (8; test 10) × 7 runs × B 400 ≈ 4.3 M evaluations (+ 220 reference runs of
-2 000). E2: 80 targets, E3: 90 targets (R 8, S 6). E4 on L-Town (~33 ms/evaluation): 80 targets, R 4, S 6.
+One Net3 evaluation takes about 3.6 ms on an idle machine (2 to 4 times longer with all 16 threads busy) and one L-Town
+evaluation about 28 ms. The E1 campaign has 180 targets, R = 8 repeats (10 on test targets), 7 runs per repeat and
+B = 400, about 4.3 million evaluations, plus 220 reference runs. It took 33 minutes on 15 workers. The L-Town runs are
+the expensive part (B = 1000 and slower evaluations); the 90-target extension alone logged about 60 CPU-hours.
 
-## Next steps (for the owner)
+## Still open
 
-1. Phase 9 manuscript from `RESULTS.md` and `figures/` (framing: benchmark + "when does a decision layer matter").
-2. Deposit `results/*/tables` and `data/` on Zenodo for a DOI; run `scripts/reproduce.py --only e1` on a second machine.
-3. Optional: run the official BCKT MATLAB examples unchanged (MATLAB is installed) as the reproducibility check of B3;
-   a larger L-Town calibration set (≥ 60 targets) to test whether certification becomes possible where harm is common.
+1. Deposit `results/*/tables` and `data/` on Zenodo for a DOI, and run `scripts/reproduce.py --only e1` on a second
+   machine (steps in `docs/release.md`).
+2. Fill in authors, affiliation and acknowledgements in `paper/arxiv/main.tex`, then submit the preprint.
+3. The official BCKT MATLAB code was not run (the batch run failed in this environment, D-017), so B3 stays a
+   re-implementation.
+4. A network with much more data than 70 calibration cases, or an expensive simulator, would be the natural next test
+   of the gate.
