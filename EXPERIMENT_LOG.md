@@ -97,3 +97,40 @@ establish an α = 0.10 guarantee; results remain benchmark evidence, not operati
 
 ### Timing (`docs/timing.md`, idle machine)
 Median seconds per evaluation: Net3-PRV 0.0036 s (WNTR EpanetSimulator 0.097 s per run); L-Town-PRV (782 junctions) 0.028 s (WNTR 0.43 s).
+
+## 2026-11-07 (later): robustness check and extensions
+
+### GA instead of DE (`results/e1/ga_check/`)
+120 identical pairs (20 training targets, 6 sources, 5 repeats), same budget, action and seeds. Genetic algorithm (SBX,
+polynomial mutation, (μ+λ)) against DE: mean U 0.44 against 1.51, helpful 47.5% against 81.7%, harmful 13.3% against
+1.7%. Spearman correlation of pair utilities between the two optimisers 0.08. Decision D-016.
+
+### Shift-aware gate (`results/v2/shift_aware_gate.csv`)
+Frozen E1 predictor, E1 calibration targets, α = 0.20. E3 with three closed pipes: harm among accepted 23.3% →
+0 (abstains on all 30 targets). E1 test: unchanged (39/40 transfers, U 1.74). E4 (L-Town): abstains on all 20. E2 with
+the 25 m goal: perfectly detectable (domain AUC 1.00) but harmless, and the shift-aware gate abstains, giving up U 1.38.
+Decision D-018.
+
+### Trajectory monitoring (`results/e1/v2/`, `results/e4x/v2/`)
+Abort-or-continue after g ∈ {1, 2, 4, 8} generations, evaluated exactly from the logged runs. The risk-controlled
+monitor cannot certify on L-Town and aborts every run (U −0.1 to −0.8 against 1.61 without monitoring). A monitor tuned
+for utility, with no guarantee, ends up equal to never aborting (L-Town 1.61 against 1.61, Net3 1.77 against 1.77).
+Decision D-019.
+
+### Pooled cross-network learning (`results/v2/pooled_ltown.csv`)
+With 70 L-Town calibration targets no gate certifies α ≤ 0.20 on the 20 test targets. Calibrating on Net3 and L-Town
+together certifies α = 0.20 only by borrowing Net3's low harm rate, and the shift-aware version rejects it.
+Decision D-020.
+
+## 2026-11-08
+
+### L-Town with 90 training targets (`results/e4y/`)
+Out-of-sample harm AUROC rose from 0.63 to 0.77–0.80. The ungated ranking reached mean U 1.79 (80.5% of the oracle) with
+one harmful decision in 20 test targets. The certified gate (α = 0.20, 70 calibration targets) kept harm at or below α
+in 99% of 200 re-splits but abstained on 61% of targets on average (mean U 0.43). Pooling Net3 data, or ranking with
+the L-Town model and scoring harm with the pooled model, did not remove that cost. Decision D-021.
+
+### Harm diagnostics (`results/v2/harm_diagnostics.csv`)
+Out-of-fold harm AUROC on L-Town training targets: 0.84 for the zero-shot features (0.89 with Net3 data pooled).
+Evaluating the injected elites in the target (tier e) on its own is nearly uninformative on L-Town alone (0.54) and
+adds nothing once the other tiers are present.
