@@ -1,6 +1,6 @@
 # Paper draft: how to build it and submit it
 
-This folder is a complete arXiv submission:
+This folder holds the draft in arXiv-ready form:
 
 | File | What it is |
 |---|---|
