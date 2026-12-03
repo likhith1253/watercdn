@@ -50,3 +50,15 @@ the settings where the decision layer must earn its keep.
   continued runs ≤ α in ≥ 90% of re-splits.
 * V2-B: on E3 level 3, realised harm among accepted ≤ α (by abstaining), at a stated utility cost.
 * V2-C: L-Town gate certifies at α = 0.20 with pooled calibration, or the failure is quantified.
+
+## Outcome
+
+Checked against the criteria above after the runs (details in `results/v2/V2_RESULTS.md` and `EXPERIMENT_LOG.md`):
+
+* **V2-A, trajectory monitoring: not met.** Utility-tuned monitors converge to never aborting, and the risk-controlled
+  monitor cannot certify on L-Town and aborts everything. Reported as a negative result.
+* **V2-B, shift-aware gate: met.** On E3 with three closed pipes the harm among accepted transfers goes from 23% to 0
+  by abstaining, and the E1 decisions are unchanged. The cost is that it also abstains on shifts that are detectable
+  but harmless (E2, 25 m goal).
+* **V2-C, pooled learning and calibration: not met.** L-Town is certified only by borrowing Net3's low harm rate, which
+  the shift-aware test rejects. The failure is quantified in `results/v2/pooled_ltown.csv`.
