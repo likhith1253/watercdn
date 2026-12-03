@@ -10,7 +10,7 @@ Three things are left that the code cannot do for you.
    `docs/preregistration.md`.
 3. On zenodo.org, create a new upload and attach the archive. Use CC-BY-4.0 for the data (the files derived from L-Town
    stay under EUPL-1.2). Add the GitHub release `v2.0` as a related identifier and publish.
-4. Put the DOI in `README.md` and in the "Code and data availability" section of `paper/arxiv/main.tex`.
+4. Put the DOI in `README.md` and in the "Code and data availability" section of `paper/draft/main.tex`.
 
 ## 2. Reproduction on a second machine
 
@@ -29,7 +29,7 @@ see any they should be reported.
 
 ## 3. Preprint
 
-The paper is in `paper/arxiv/`. Before uploading, put the authors, affiliation and acknowledgements into `main.tex`
+The paper is in `paper/draft/`. Before uploading, put the authors, affiliation and acknowledgements into `main.tex`
 (including how AI tools were used, if at all), check the references marked `% UNVERIFIED` in `references.bib`, and
-follow the steps in `paper/arxiv/README.md`. The upload bundle is `paper/arxiv_submission.zip`; it is rebuilt from the
+follow the steps in `paper/draft/README.md`. The upload bundle is `paper/draft_submission.zip`; it is rebuilt from the
 files in that folder and is not committed.

@@ -1,7 +1,7 @@
 """Figures for the arXiv paper (vector PDF, LaTeX-like fonts, colour-blind-safe palette).
 
 Every number is read from the result files; nothing is typed in by hand.
-Output: paper/arxiv/figures/*.pdf
+Output: paper/draft/figures/*.pdf
 """
 from __future__ import annotations
 
@@ -14,7 +14,7 @@ import pandas as pd
 
 from tle.config import repo_path
 
-OUT = repo_path("paper/arxiv/figures")
+OUT = repo_path("paper/draft/figures")
 OUT.mkdir(parents=True, exist_ok=True)
 
 # Okabe-Ito palette

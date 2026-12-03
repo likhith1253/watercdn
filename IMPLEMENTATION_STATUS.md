@@ -22,7 +22,7 @@ Last updated 2026-12-03. "Verified" means executed end to end with the outputs n
 | GA optimiser-robustness check | complete | `results/e1/ga_check/` (D-016) |
 | L-Town extension (70 calibration targets) | complete | `results/e4x/` (D-020) |
 | Extensions: shift-aware gate, pooled calibration, trajectory monitoring | complete | `results/v2/V2_RESULTS.md`, `results/e*/v2/`; 4 tests (D-018–D-020) |
-| Manuscript (Phase 9) | full draft, compiles to PDF | `paper/arxiv/` (LaTeX, figures, 54 references); authors, affiliation and acknowledgements are for the owner to fill in |
+| Manuscript (Phase 9) | full draft, compiles to PDF | `paper/draft/` (LaTeX, figures, 54 references); authors, affiliation and acknowledgements are for the owner to fill in |
 | Official BCKT MATLAB run | not done | MATLAB batch error in this environment (D-017) |
 | Zenodo DOI, second-machine reproduction | owner steps | `docs/release.md` |
 

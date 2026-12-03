@@ -33,7 +33,7 @@ support for each is written up in [IMPLEMENTATION_STATUS.md](IMPLEMENTATION_STAT
 | P6 | baselines B0–B7 and the oracle, adaptation table | done |
 | P7 | E2 goal change, E3 layout change, E4 L-Town (zero-shot, recalibrated, retrained), sensitivity | done (E4 lean design, D-013; E4z extends the L-Town test split to 35 targets) |
 | P8 | statistics, figures, amortisation, cross-check | done; second-machine run and dataset DOI are still open |
-| P9 | manuscript | arXiv draft in `paper/arxiv/`; authors, affiliation and acknowledgements are for the owner to fill in |
+| P9 | manuscript | arXiv draft in `paper/draft/`; authors, affiliation and acknowledgements are for the owner to fill in |
 | Extensions | GA check, shift-aware gate, pooled learning, trajectory monitoring, larger L-Town sets | done (see `docs/v2_plan.md`, D-016 to D-021) |
 
 ## Compute
@@ -47,7 +47,7 @@ the expensive part (B = 1000 and slower evaluations); the 90-target extension al
 
 1. Deposit `results/*/tables` and `data/` on Zenodo for a DOI, and run `scripts/reproduce.py --only e1` on a second
    machine (steps in `docs/release.md`).
-2. Fill in authors, affiliation and acknowledgements in `paper/arxiv/main.tex`, then submit the preprint.
+2. Fill in authors, affiliation and acknowledgements in `paper/draft/main.tex`, then submit the preprint.
 3. The official BCKT MATLAB code was not run (the batch run failed in this environment, D-017), so B3 stays a
    re-implementation.
 4. A network with much more data than 70 calibration cases, or an expensive simulator, would be the natural next test

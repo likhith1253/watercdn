@@ -4,7 +4,7 @@
 (research track *Trajectory Learning Evolution*, TLE)
 
 * Results: **[RESULTS.md](RESULTS.md)** (generated from the result files) · figures in `figures/`
-* Paper draft for arXiv: [paper/arxiv/](paper/arxiv/) (LaTeX source, figures, references). The manuscript is prepared
+* Paper draft for arXiv: [paper/draft/](paper/draft/) (LaTeX source, figures, references). The manuscript is prepared
   for conference submission; it has not been submitted or accepted anywhere.
 * Plan and status: [PROJECT_PLAN.md](PROJECT_PLAN.md) · [IMPLEMENTATION_STATUS.md](IMPLEMENTATION_STATUS.md) ·
   [EXPERIMENT_LOG.md](EXPERIMENT_LOG.md) · [ARCHITECTURE.md](ARCHITECTURE.md)
@@ -158,7 +158,7 @@ Stage by stage (each script describes itself with `--help`):
 | larger L-Town holdout (E4z) | `e4z_campaign.py`, `e4z_build_tables.py`, `phase7_shift.py`, `phase7_e4.py` | `configs/e4z.yaml`, `results/e4z/` |
 | sensitivity, amortisation, report | `sensitivity.py`, `phase8_report.py` | `results/e1/sensitivity/`, `RESULTS.md` |
 | GA check, extensions, L-Town gate | `ga_check.py`, `v2_analysis.py`, `ltown_gate.py` | `results/e1/ga_check/`, `results/v2/`, `results/e4y/gate/` |
-| paper figures | `paper_figures.py` | `paper/arxiv/figures/` |
+| paper figures | `paper_figures.py` | `paper/draft/figures/` |
 
 Set `TLE_JOBS` to limit the number of worker processes (default: CPUs − 1).
 
@@ -207,7 +207,7 @@ src/tle/            the package: hydraulics, de, scenarios, features, models, ba
 scripts/            one script per step; reproduce.py runs them all
 results/            analysis outputs (CSV/JSON); raw job files and Parquet tables are regenerated
 figures/            generated figures
-paper/arxiv/        the paper draft (LaTeX), its figures and references
+paper/draft/        the paper draft (LaTeX), its figures and references
 tests/              unit tests and sanity checks
 ```
 

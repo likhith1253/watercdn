@@ -1,4 +1,4 @@
-# arXiv paper: how to build it, learn from it and submit it
+# Paper draft: how to build it and submit it
 
 This folder is a complete arXiv submission:
 
